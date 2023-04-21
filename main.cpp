@@ -16,6 +16,6 @@ int main(int argc, char **argv)
         std::cout << "USAGE: ./raytracer <SCENE_FILE>" << std::endl;
         std::cout << "\tSCENE_FILE: scene configuration" << std::endl;
         return 0;
-    raytracer Ray(argv[1]);
+    Raytracer Ray(argv[1]);
     }
 }

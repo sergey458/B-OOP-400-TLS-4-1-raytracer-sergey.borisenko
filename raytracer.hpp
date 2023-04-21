@@ -12,24 +12,39 @@
 #include <vector>
 
 #include "primitives/primitive.hpp"
-#include "transformations/transformation.hpp"
 #include "lights/light.hpp"
-#include "materials/material.hpp"
-#include "sceneconfig/sceneconfig.hpp"
-#include "interfaces/interface.hpp"
+#include "color.hpp"
+#include "coordinate.hpp"
 
-class raytracer {
+class Raytracer {
     public:
-        raytracer(char *file);
-        ~raytracer();
+        Raytracer(char *file);
+        ~Raytracer();
+        int parse_file(char *file);
+        void loop();
     protected:
     private:
+        //@brief the vector of primitives
+        // Used to find the intersection of the ray with the primitives
         std::vector<IPrimitive> primitives;
-        std::vector<ITransformation> transformations;
+        //@brief the vector of lights
+        // Used to calculate the color of the pixel
         std::vector<ILight> light;
-        std::vector<IMaterial> material;
-        std::vector<ISceneConfig> scene_config;
-        std::vector<IInterface> interface;
+
+        //@brief The camera of the scene
+        Coordinate camera;   
+        // @brief The background color of the scene
+        color_rgba background_color;
+
+        // @brief The name of the output file
+        std::string output_file;
+
+        // @brief The width of the scene
+        int width;
+        // @brief The height of the scene
+        int height;
+        // @brief The return value of the program
+        int return_value;
 };
 
 #endif /* !RAYTRACER_HPP_ */

@@ -1,0 +1,49 @@
+/*
+** EPITECH PROJECT, 2023
+** B-OOP-400-TLS-4-1-raytracer-sergey.borisenko
+** File description:
+** raytracer
+*/
+
+#include <iostream>
+#include "raytracer.hpp"
+
+Raytracer::Raytracer(char *file)
+{
+    this->camera.set_Coordinate(0, 0, 0, 0);
+    this->primitives = {};
+    this->light = {};
+    this->output_file = "Untitled.ppm";
+    this->return_value = 0;
+    if (parse_file(file) == 84) {
+        std::cerr << "Error: Invalid file" << std::endl;
+        this->return_value = 84;
+    } 
+}
+
+//@brief A function that parse the file adding the primitives and the lights to their vector
+//@param file The file to parse
+//@return 84 if the file is invalid, 0 if it's valid
+int Raytracer::parse_file(char *file)
+{
+}
+
+//@brief A function that loop through the pixels and calculate the color of each one:
+// Should :
+//  Call first a function to find the vector of the ray
+//  Then call a function to find the intersection of the ray with a primitives
+//      If there is an intersection, call a function to calculate the color of the pixel using the light
+//      If there is no intersection, the pixel is this->background_color
+void Raytracer::loop()
+{
+    for (int i = 0; i < this->height; i++) {
+        for (int j = 0; j < this->width; j++) {
+        }
+    }
+}
+
+Raytracer::~Raytracer()
+{
+}
+
+

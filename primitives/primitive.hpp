@@ -11,6 +11,20 @@
 class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
+
+        // Coordinate 
+        virtual void set_Coordinate(double x, double y, double z, int o) = 0;
+        virtual void set_Coordinate(coords) = 0;
+        virtual void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<int> o) = 0;
+        virtual void modify_Coordinate(coords) = 0;
+        virtual coords get_Coordinate() const = 0;
+
+        // Color
+        virtual void setColor(int r, int g, int b, int a) = 0;
+        virtual void setColor(color_rgba color) = 0;
+        virtual void modifyColor(int r, int g, int b, int a) = 0;
+        virtual void modifyColor(color_rgba color) = 0;
+        virtual color_rgba getColor() const = 0;
 };
 
 #endif /* !PRIMITIVE_HPP_ */

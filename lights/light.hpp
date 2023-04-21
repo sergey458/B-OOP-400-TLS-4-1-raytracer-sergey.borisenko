@@ -11,5 +11,10 @@
 class ILight {
     public:
         virtual ~ILight() = default;
+        
+        // @brief A function that verify if the light can reach the point
+        // @param point The point to check
+        // @param primitives vector from primitives
+        virtual bool can_reach(Coordinate point, std::vector<IPrimitive> primitives) = 0;
 };
 #endif /* !LIGHT_HPP_ */
