@@ -41,8 +41,8 @@ int Raytracer::parse_file(char *file)
 //      If there is no intersection, the pixel is this->background_color
 void Raytracer::loop()
 {
-    for (int i = 0; i < this->height; i++) {
-        for (int j = 0; j < this->width; j++) {
+    for (int index_x = 0; index_x < this->height; index_x += 1) {
+        for (int index_y = 0; index_y < this->width; index_y += 1) {
         }
     }
 }
