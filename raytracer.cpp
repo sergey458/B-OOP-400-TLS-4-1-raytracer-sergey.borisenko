@@ -21,7 +21,12 @@ Raytracer::Raytracer(char *file)
     } 
 }
 
-//@brief A function that parse the file adding the primitives and the lights to their vector
+//@brief A function that parse the file
+// Should : add the primitives and the lights to their vector
+// set the width and the height of the scene
+// set the background color
+// set the camera
+// set the output file
 //@param file The file to parse
 //@return 84 if the file is invalid, 0 if it's valid
 int Raytracer::parse_file(char *file)
