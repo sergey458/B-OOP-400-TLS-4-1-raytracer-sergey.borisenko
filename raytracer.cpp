@@ -31,6 +31,7 @@ Raytracer::Raytracer(char *file)
 //@return 84 if the file is invalid, 0 if it's valid
 int Raytracer::parse_file(char *file)
 {
+    std::cout << "micka noob" << std::endl;
 }
 
 //@brief A function that loop through the pixels and calculate the color of each one:

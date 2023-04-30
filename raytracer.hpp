@@ -39,9 +39,9 @@ class Raytracer {
         // @brief The name of the output file
         std::string output_file;
 
-        // @brief The width of the scene
+        // @brief The width of the scene (x)
         int width;
-        // @brief The height of the scene
+        // @brief The height of the scene (y)
         int height;
         // @brief The return value of the program
         int return_value;

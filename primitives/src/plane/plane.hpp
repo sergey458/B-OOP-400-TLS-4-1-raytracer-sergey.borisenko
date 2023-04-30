@@ -20,7 +20,9 @@ class Plane : public IPrimitive {
         Plane();
         ~Plane();
         void set_Coordinates(double x, double y, double z, int o);
+        void set_Coordinates(Coordinate newCoordinates);
         void modifyCoordinates(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<int> o);
+        void modifyCoordinates(Coordinate newCoordinates);
     protected:
     private:
         Coordinate _point;
