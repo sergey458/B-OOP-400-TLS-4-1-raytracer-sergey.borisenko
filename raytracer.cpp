@@ -11,8 +11,8 @@
 Raytracer::Raytracer(char *file)
 {
     this->camera.set_Coordinate(0, 0, 0, 0);
-    this->primitives = {};
-    this->light = {};
+    // this->primitives = {};
+    // this->light = {};
     this->output_file = "Untitled.ppm";
     this->return_value = 0;
     if (parse_file(file) == 84) {
@@ -31,7 +31,9 @@ Raytracer::Raytracer(char *file)
 //@return 84 if the file is invalid, 0 if it's valid
 int Raytracer::parse_file(char *file)
 {
-    std::cout << "micka noob" << std::endl;
+    //J'ai également oublier les 2dernière lettre du prénom mybad
+    std::cout << "juli noob" << std::endl;
+    return 0;
 }
 
 //@brief A function that loop through the pixels and calculate the color of each one:

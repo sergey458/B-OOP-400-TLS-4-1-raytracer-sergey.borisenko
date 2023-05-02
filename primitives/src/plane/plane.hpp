@@ -10,7 +10,7 @@
 
 #include <optional>
 
-#include "../primitive.hpp"
+// #include "../primitive.hpp"
 #include "../../coordinate.hpp"
 #include "../../coordinate.cpp"
 #include "../../color.hpp"

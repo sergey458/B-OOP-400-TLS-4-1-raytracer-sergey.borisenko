@@ -8,6 +8,11 @@
 #ifndef LIGHT_HPP_
 #define LIGHT_HPP_
 
+#include "../primitives/primitive.hpp"
+#include "../color.hpp"
+#include "../coordinate.hpp"
+#include <vector>
+
 class ILight {
     public:
         virtual ~ILight() = default;

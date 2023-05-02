@@ -8,6 +8,10 @@
 #ifndef PRIMITIVE_HPP_
 #define PRIMITIVE_HPP_
 
+#include "../color.hpp"
+#include "../coordinate.hpp"
+#include <vector>
+
 class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
