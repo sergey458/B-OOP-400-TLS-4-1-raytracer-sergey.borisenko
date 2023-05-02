@@ -10,6 +10,9 @@
 
 #include <iostream>
 #include <vector>
+#include <regex>
+#include <string>
+#include <fstream>
 
 #include "primitives/primitive.hpp"
 #include "lights/light.hpp"
@@ -22,6 +25,11 @@ class Raytracer {
         ~Raytracer();
         int parse_file(char *file);
         void loop();
+        std::string read_file_content(const std::string &filename);
+        int get_value(const std::string &content, const std::string &key);
+        std::vector<int> get_camera(const std::string &content);
+        std::vector<int> get_background_color(const std::string &content);
+        std::vector<int> get_objet(const std::string &content, const std::string &pattern);
     protected:
     private:
         //@brief the vector of primitives
