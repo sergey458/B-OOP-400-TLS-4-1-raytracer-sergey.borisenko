@@ -10,12 +10,12 @@
 
 int main(int argc, char **argv)
 {
-    if (argc != 2)
-        return 84;
-    if (argv[1] == "-h") {
-        std::cout << "USAGE: ./raytracer <SCENE_FILE>" << std::endl;
-        std::cout << "\tSCENE_FILE: scene configuration" << std::endl;
-        return 0;
-    Raytracer Ray(argv[1]);
-    }
+    // if (argc != 2)
+    //     return 84;
+    // if (argv[1] == "-h") {
+    //     std::cout << "USAGE: ./raytracer <SCENE_FILE>" << std::endl;
+    //     std::cout << "\tSCENE_FILE: scene configuration" << std::endl;
+    //     return 0;
+    Raytracer raytracer(argv[1]);
+    raytracer.loop();
 }

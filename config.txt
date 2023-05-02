@@ -1,0 +1,20 @@
+Documentation:
+    (value) = valeur numérique
+    (string) = chaine de caractère
+    (Coordinate) = (x,y,z,orientation) 4 valeurs numériques
+    (Color) = (r,g,b,alpha) 4 valeurs numériques entre 0 et 255
+    (type) = type de primitive (sphere,plane,cone,cylinder,triangle)
+    (type) = type de lumière (point,spot,ambient)
+
+##A modifier a la discrétion de celui qui fera le parser
+##Exemple:
+Width : 800
+Height : 600
+Camera : (0,8,0) (1,3,2)
+Background_color : (255,55,25,7)
+Output_file : "image.ppm"
+Light_ambient : (0,0,0) (0,0,0) (0,255,0,0)
+Light point : (0,0,0) (0,0,0) (0,255,0,0)
+Primitive_sphere : (3,2,1) (14,-85,4) (-78,255,4,74)
+Primitive plane : (0,0,0) (0,0,0) (0,255,0,0)
+Primitive cone : (0,0,0) (0,0,0) (0,255,0,0)

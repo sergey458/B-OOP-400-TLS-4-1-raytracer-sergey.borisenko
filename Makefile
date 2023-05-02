@@ -15,7 +15,6 @@ SRCS = raytracer.cpp	\
 	   color.cpp		\
 	   coordinate.cpp	\
 
-
 # Object files
 OBJS = $(SRCS:.cpp=.o)
 

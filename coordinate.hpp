@@ -17,7 +17,9 @@ struct coords {
     double x;
     double y;
     double z;
-    int o;
+    double rx;
+    double ry;
+    double rz;
 };
 
 //@brief Class that represent and handle coordinate 
@@ -31,7 +33,7 @@ class Coordinate {
         // @brief Set the coordinate of the object
         // @param x,y,z: the coordinate on the xyz axis
         // and the orientation of the object
-        void set_Coordinate(double x, double y, double z, int o);
+        void set_Coordinate(double x, double y, double z, double rx, double ry, double rz);
 
         // @brief Set the coordinate of the object
         // @param coords: the coordinate on the xyz axis
@@ -42,7 +44,7 @@ class Coordinate {
         // As optional so you can modify only one of the coordinate or the orientation
         // @param x,y,z: the coordinate on the xyz axis
         // @param o: the orientation of the object
-        void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<int> o);
+        void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz);
 
         // @brief Modify the coordinate of the object
         // (if you don't want to modify specific coordinate/orientation set their value to 0)

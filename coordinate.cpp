@@ -12,12 +12,14 @@ Coordinate::Coordinate()
 {
 }
 
-void Coordinate::set_Coordinate(double x, double y, double z, int o)
+void Coordinate::set_Coordinate(double x, double y, double z, double rx, double ry, double rz)
 {
     this->_coord.x = x;
     this->_coord.y = y;
     this->_coord.z = z;
-    this->_coord.o = o;
+    this->_coord.rx = rx;
+    this->_coord.ry = ry;
+    this->_coord.rz = rz;
 }
 
 void Coordinate::set_Coordinate(coords coordinate)
@@ -25,10 +27,12 @@ void Coordinate::set_Coordinate(coords coordinate)
     this->_coord.x = coordinate.x;
     this->_coord.y = coordinate.y;
     this->_coord.z = coordinate.z;
-    this->_coord.o = coordinate.o;
+    this->_coord.rx = coordinate.rx;
+    this->_coord.ry = coordinate.ry;
+    this->_coord.rz = coordinate.rz;
 }
 
-void Coordinate::modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<int> o)
+void Coordinate::modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz)
 {
     if (x.has_value())
         this->_coord.x += x.value();
@@ -36,8 +40,12 @@ void Coordinate::modify_Coordinate(std::optional<double> x, std::optional<double
         this->_coord.y += y.value();
     if (z.has_value())
         this->_coord.z += z.value();
-    if (o.has_value())
-        this->_coord.o += o.value();
+    if (rx.has_value())
+        this->_coord.rx += rx.value();
+    if (ry.has_value())
+        this->_coord.ry += ry.value();
+    if (rz.has_value())
+        this->_coord.rz += rz.value();
 }
 
 void Coordinate::modify_Coordinate(coords coordinate)
@@ -45,7 +53,9 @@ void Coordinate::modify_Coordinate(coords coordinate)
     this->_coord.x += coordinate.x;
     this->_coord.y += coordinate.y;
     this->_coord.z += coordinate.z;
-    this->_coord.o += coordinate.o;
+    this->_coord.rx += coordinate.rx;
+    this->_coord.ry += coordinate.ry;
+    this->_coord.rz += coordinate.rz;
 }
 
 coords Coordinate::get_Coordinate() const
