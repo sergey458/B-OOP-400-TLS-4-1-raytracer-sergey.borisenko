@@ -11,12 +11,18 @@
 Raytracer::Raytracer(char *file)
 {
     std::string content = read_file_content("config.txt");
+
     std::vector<int> temp_camera = get_camera(content);
     this->camera.set_Coordinate(temp_camera[0], temp_camera[1], temp_camera[2], temp_camera[3], temp_camera[4], temp_camera[5]);
-    // print the caractéristics of the camera
-    print_camera(this->camera);
+
     // this->primitives = {};
     // this->light = {};
+
+    this->height = get_value(content, "Height");
+    this->width = get_value(content, "Width");
+
+    print_scene();
+
     this->output_file = "Untitled.ppm";
     this->return_value = 0;
     if (parse_file(file) == 84) {
@@ -144,7 +150,15 @@ std::vector<int> Raytracer::get_objet(const std::string &content, const std::str
 
 // ==================================
 
-void Raytracer::print_camera(Coordinate camera)
+void Raytracer::print_scene()
+{
+    std::cout << "Width: " << this->width << std::endl;
+    std::cout << "Height: " << this->height << std::endl;
+    std::cout << "" << std::endl;
+    print_camera();
+}
+
+void Raytracer::print_camera()
 {
     std::cout << "Camera:" << std::endl;
     std::cout << "\tPosition: (" << camera.get_Coordinate().x << ", " << camera.get_Coordinate().y << ", " << camera.get_Coordinate().z << ")" << std::endl;

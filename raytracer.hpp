@@ -31,7 +31,8 @@ class Raytracer {
         std::vector<int> get_background_color(const std::string &content);
         std::vector<int> get_objet(const std::string &content, const std::string &pattern);
         // ===============================
-        void print_camera(Coordinate camera);
+        void print_camera();
+        void print_scene();
     protected:
     private:
         //@brief the vector of primitives
