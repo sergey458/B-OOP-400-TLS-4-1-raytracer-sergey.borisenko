@@ -18,6 +18,7 @@
 #include "lights/light.hpp"
 #include "color.hpp"
 #include "coordinate.hpp"
+#include "primitives/src/sphere/sphere.hpp"
 
 class Raytracer {
     public:

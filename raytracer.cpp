@@ -25,8 +25,10 @@ Raytracer::Raytracer(char *file)
     this->background_color.setColor(temp_background_color[0], temp_background_color[1], temp_background_color[2], temp_background_color[3]);
 
     std::vector<int> temp_sphere = get_objet(content, "Primitive_sphere");
-    // this->primitives[0].set_Coordinate = temp_sphere[0], temp_sphere[1], temp_sphere[2], temp_sphere[3], temp_sphere[4], temp_sphere[5]);
-    // this->primitives[0].set_Color = temp_sphere[6], temp_sphere[7], temp_sphere[8], temp_sphere[9]);
+    Sphere sphere1();
+    this->primitives[0] =Sphere();
+    this->primitives[0].set_Coordinate(temp_sphere[0], temp_sphere[1], temp_sphere[2], temp_sphere[3], temp_sphere[4], temp_sphere[5]);
+    this->primitives[0].setColor(temp_sphere[6], temp_sphere[7], temp_sphere[8], temp_sphere[9]);
 
     print_scene();
 

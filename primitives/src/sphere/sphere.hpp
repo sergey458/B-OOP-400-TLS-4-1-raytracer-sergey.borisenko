@@ -8,14 +8,14 @@
 #ifndef SPHERE_HPP_
 #define SPHERE_HPP_
 
-#include "../primitive.hpp"
-#include "../../coordinate.hpp"
-#include "../../color.hpp"
+#include "../../primitive.hpp"
+#include "../../../coordinate.hpp"
+#include "../../../color.hpp"
 
 class Sphere : public IPrimitive {
     public:
-        Sphere();
-        ~Sphere();
+        Sphere() = default;
+        ~Sphere() = default;
     protected:
     private:
         Coordinate _point;
