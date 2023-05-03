@@ -21,6 +21,13 @@ Raytracer::Raytracer(char *file)
     this->height = get_value(content, "Height");
     this->width = get_value(content, "Width");
 
+    std::vector<int> temp_background_color = get_background_color(content);
+    this->background_color.setColor(temp_background_color[0], temp_background_color[1], temp_background_color[2], temp_background_color[3]);
+
+    std::vector<int> temp_sphere = get_objet(content, "Primitive_sphere");
+    // this->primitives[0].set_Coordinate = temp_sphere[0], temp_sphere[1], temp_sphere[2], temp_sphere[3], temp_sphere[4], temp_sphere[5]);
+    // this->primitives[0].set_Color = temp_sphere[6], temp_sphere[7], temp_sphere[8], temp_sphere[9]);
+
     print_scene();
 
     this->output_file = "Untitled.ppm";
@@ -155,6 +162,8 @@ void Raytracer::print_scene()
     std::cout << "Width: " << this->width << std::endl;
     std::cout << "Height: " << this->height << std::endl;
     std::cout << "" << std::endl;
+    print_background_color();
+    std::cout << "" << std::endl;
     print_camera();
 }
 
@@ -163,4 +172,15 @@ void Raytracer::print_camera()
     std::cout << "Camera:" << std::endl;
     std::cout << "\tPosition: (" << camera.get_Coordinate().x << ", " << camera.get_Coordinate().y << ", " << camera.get_Coordinate().z << ")" << std::endl;
     std::cout << "\tRotation: (" << camera.get_Coordinate().rx << ", " << camera.get_Coordinate().ry << ", " << camera.get_Coordinate().rz << ")" << std::endl;
+}
+
+void Raytracer::print_background_color()
+{
+    color_rgba color = this->background_color.getColor();
+    std::cout << "Background color" << std::endl;
+    std::cout << "\tRed: " << color.r << std::endl;
+    std::cout << "\tGreen: " << color.g << std::endl;
+    std::cout << "\tBlue: " << color.b << std::endl;
+    std::cout << "\tAlpha: " << color.a << std::endl;
+
 }

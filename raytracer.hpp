@@ -33,6 +33,7 @@ class Raytracer {
         // ===============================
         void print_camera();
         void print_scene();
+        void print_background_color();
     protected:
     private:
         //@brief the vector of primitives
@@ -45,7 +46,7 @@ class Raytracer {
         //@brief The camera of the scene
         Coordinate camera;   
         // @brief The background color of the scene
-        color_rgba background_color;
+        Color background_color;
 
         // @brief The name of the output file
         std::string output_file;
