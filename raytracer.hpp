@@ -24,15 +24,10 @@ class Raytracer {
     public:
         Raytracer(char *file);
         ~Raytracer();
-        std::unique_ptr<IPrimitive> create_primitive(std::vector<int>);
-        std::unique_ptr<ILight> create_light(std::vector<int>);
+        std::unique_ptr<IPrimitive> create_primitive(std::vector<int>, std::string);
+        std::unique_ptr<ILight> create_light(std::vector<int>, std::string);
         int parse_file(char *file);
         void loop();
-        std::string read_file_content(const std::string &filename);
-        int get_value(const std::string &content, const std::string &key);
-        std::vector<int> get_camera(const std::string &content);
-        std::vector<int> get_background_color(const std::string &content);
-        std::vector<int> get_objet(const std::string &content, const std::string &pattern);
         int factory(std::string content);
         // ===============================
         void print_camera();
