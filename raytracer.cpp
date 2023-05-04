@@ -7,6 +7,89 @@
 
 #include <iostream>
 #include "raytracer.hpp"
+#include "primitives/src/plane/plane.hpp"
+#include "primitives/src/sphere/sphere.hpp"
+#include "lights/src/ambient/ambient.hpp"
+#include "lights/src/directionnal/directionnal.hpp"
+
+bool startswith(const std::string& str, const std::string& prefix) {
+    if (prefix.size() > str.size()) {
+        return false;
+    }
+    return str.compare(0, prefix.size(), prefix) == 0;
+}
+
+std::unique_ptr<IPrimitive> create_primitive(std::vector<int> value)
+{
+    std::unique_ptr<IPrimitive> primitive_temp;
+    primitive_temp = std::make_unique<Sphere>();
+    primitive_temp.get()->set_Coordinate(value[0], value[1], value[2], value[3], value[4], value[5]);
+    primitive_temp.get()->setColor(value[6], value[7], value[8], value[9]);
+    return primitive_temp;
+}
+
+std::unique_ptr<ILight> create_light(std::vector<int> value)
+{
+    std::unique_ptr<ILight> light_temp;
+    light_temp = std::make_unique<Directionnal>();
+    light_temp.get()->set_Coordinate(value[0], value[1], value[2], value[3], value[4], value[5]);
+    light_temp.get()->setColor(value[6], value[7], value[8], value[9]);
+    return light_temp;
+}
+
+int Raytracer::factory(std::string content)
+{
+    std::vector<std::string> vecteur;
+    std::stringstream ss(content);
+    std::string ligne;
+    while(std::getline(ss, ligne, '\n')) {
+        vecteur.push_back(ligne);
+    }
+    std::vector<int> temp;
+    
+    std::unique_ptr<ILight> light_temp;
+    for (std::string line : vecteur) {
+        if (startswith(line, "Primitive_sphere")) {
+            this->primitives.push_back(create_primitive(get_objet(line, "Primitive_sphere")));
+            std::cout << "Primitive_sphere" << std::endl;
+        }
+        if (startswith(line, "Primitive_plane")) {
+            this->primitives.push_back(create_primitive(get_objet(line, "Primitive_plane")));
+            std::cout << "Primitive_plane" << std::endl;
+        }
+        if (startswith(line, "Height")) {
+            this->height = get_value(line, "Height");
+            std::cout << "Height" << std::endl;
+        }
+        if (startswith(line, "Width")) {
+            this->width = get_value(line, "Width");
+            std::cout << "Width" << std::endl;
+        }
+        if (startswith(line, "Background_color")) {
+            std::cout << "Background_color" << std::endl;
+            temp = get_background_color(line);
+            this->background_color.setColor(temp[0], temp[1], temp[2], temp[3]);
+        }
+        if (startswith(line, "Camera")) {
+            temp = get_camera(line);
+            this->camera.set_Coordinate(temp[0], temp[1], temp[2], temp[3], temp[4], temp[5]);
+            std::cout << "Camera" << std::endl;
+        }
+        if (startswith(line, "Light_ambient")) {
+            this->light.push_back(create_light(get_objet(line, "Light_ambient")));
+            std::cout << "Light_ambient" << std::endl;
+        }
+        if (startswith(line, "Light_directional")) {
+            this->light.push_back(create_light(get_objet(line, "Light_directional")));
+            std::cout << "Light_directional" << std::endl;
+        }
+        if (startswith(line, "output_file")) {
+            this->output_file = line.substr(line.find("=") + 1);
+            std::cout << "output_file" << std::endl;
+        }
+    }
+    return 0;
+}
 
 Raytracer::Raytracer(char *file)
 {
@@ -25,10 +108,8 @@ Raytracer::Raytracer(char *file)
     this->background_color.setColor(temp_background_color[0], temp_background_color[1], temp_background_color[2], temp_background_color[3]);
 
     std::vector<int> temp_sphere = get_objet(content, "Primitive_sphere");
-    Sphere sphere1();
-    this->primitives[0] =Sphere();
-    this->primitives[0].set_Coordinate(temp_sphere[0], temp_sphere[1], temp_sphere[2], temp_sphere[3], temp_sphere[4], temp_sphere[5]);
-    this->primitives[0].setColor(temp_sphere[6], temp_sphere[7], temp_sphere[8], temp_sphere[9]);
+    
+    
 
     print_scene();
 
@@ -149,7 +230,6 @@ std::vector<int> Raytracer::get_objet(const std::string &content, const std::str
             values.push_back(std::stoi(match[i].str()));
         }
     }
-
     return values;
 }
 

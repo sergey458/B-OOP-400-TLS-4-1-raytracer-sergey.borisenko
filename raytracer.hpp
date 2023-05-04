@@ -31,6 +31,7 @@ class Raytracer {
         std::vector<int> get_camera(const std::string &content);
         std::vector<int> get_background_color(const std::string &content);
         std::vector<int> get_objet(const std::string &content, const std::string &pattern);
+        int Raytracer::factory(std::string content);
         // ===============================
         void print_camera();
         void print_scene();
@@ -39,13 +40,15 @@ class Raytracer {
     private:
         //@brief the vector of primitives
         // Used to find the intersection of the ray with the primitives
-        std::vector<IPrimitive> primitives;
+        std::vector<std::unique_ptr<IPrimitive>> primitives;
+
         //@brief the vector of lights
         // Used to calculate the color of the pixel
-        std::vector<ILight> light;
+        std::vector<std::unique_ptr<ILight>> light;
 
         //@brief The camera of the scene
-        Coordinate camera;   
+        Coordinate camera;
+
         // @brief The background color of the scene
         Color background_color;
 
