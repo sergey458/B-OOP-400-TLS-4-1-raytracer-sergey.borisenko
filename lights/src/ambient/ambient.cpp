@@ -13,10 +13,6 @@ Ambient::Ambient()
     this->_color = Color();
 }
 
-Ambient::~Ambient()
-{
-}
-
 void Ambient::set_Coordinate(double x, double y, double z, double rx, double ry, double rz)
 {
     this->_point.set_Coordinate(x, y, z, rx, ry, rz);

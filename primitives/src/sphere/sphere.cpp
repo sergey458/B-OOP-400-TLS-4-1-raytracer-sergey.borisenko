@@ -13,6 +13,7 @@ Sphere::Sphere()
     this->_color = Color();
 
 }
+
 //Coordinate::set_Coordinate
 void Sphere::set_Coordinate(coords newCoordinates) {
     this->_point.set_Coordinate(newCoordinates);

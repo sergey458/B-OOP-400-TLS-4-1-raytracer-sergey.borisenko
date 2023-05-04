@@ -5,10 +5,6 @@ CXX = g++
 
 FLAGS = -std=c++17
 
-#lights/src/ambient_light/ambient_light.cpp	\
-#lights/src/directional_light/directional_light.cpp	\
-	   primitives/src/sphere/sphere.cpp	\
-	   primitives/src/plane/plane.cpp	\
 # Source files
 SRCS =	raytracer.cpp	\
 		main.cpp			\

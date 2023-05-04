@@ -13,10 +13,6 @@ Directionnal::Directionnal()
     this->_color = Color();
 }
 
-Directionnal::~Directionnal()
-{
-}
-
 void Directionnal::set_Coordinate(double x, double y, double z, double rx, double ry, double rz)
 {
     this->_point.set_Coordinate(x, y, z, rx, ry, rz);
@@ -29,7 +25,7 @@ void Directionnal::modify_Coordinate(std::optional<double> x, std::optional<doub
 
 coords Directionnal::get_Coordinate() const
 {
-    this->_point.get_Coordinate();
+    return this->_point.get_Coordinate();
 }
 
 void Directionnal::setColor(int r, int g, int b, int a)

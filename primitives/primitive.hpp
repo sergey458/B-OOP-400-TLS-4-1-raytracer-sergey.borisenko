@@ -15,7 +15,6 @@
 class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
-
         // Coordinate 
         virtual void set_Coordinate(double x, double y, double z, double rx, double ry, double rz) = 0;
         virtual void set_Coordinate(coords) = 0;

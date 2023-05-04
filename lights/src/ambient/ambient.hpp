@@ -16,6 +16,8 @@
 
 class Ambient : public ILight {
     public:
+        Ambient();
+        ~Ambient() = default;
         // @brief A function that verify if the light can reach the point
         // @param point The point to check
         // @param primitives vector from primitives
