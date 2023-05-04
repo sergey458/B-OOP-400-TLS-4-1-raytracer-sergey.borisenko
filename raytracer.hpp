@@ -24,6 +24,8 @@ class Raytracer {
     public:
         Raytracer(char *file);
         ~Raytracer();
+        std::unique_ptr<IPrimitive> create_primitive(std::vector<int>);
+        std::unique_ptr<ILight> create_light(std::vector<int>);
         int parse_file(char *file);
         void loop();
         std::string read_file_content(const std::string &filename);
