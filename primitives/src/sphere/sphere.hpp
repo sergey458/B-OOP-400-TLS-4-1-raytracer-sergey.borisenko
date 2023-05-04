@@ -17,11 +17,11 @@ class Sphere : public IPrimitive {
         Sphere();
         ~Sphere() = default;
 
-        void set_Coordinate(double x, double y, double z, double rx, double ry, double rz);
-        void set_Coordinate(coords newCoordinates);
-        void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz);
-        void modify_Coordinate(coords newCoordinates);
-        coords get_Coordinate() const;
+        void set_Coordinate(double x, double y, double z, double rx, double ry, double rz) override;
+        void set_Coordinate(coords newCoordinates) override;
+        void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) override;
+        void modify_Coordinate(coords newCoordinates) override;
+        coords get_Coordinate() const override;
 
         void setColor(int r, int g, int b, int a) override;
         void setColor(color_rgba color) override;
