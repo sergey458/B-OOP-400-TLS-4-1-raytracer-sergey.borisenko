@@ -25,9 +25,9 @@ class Directionnal : public ILight {
         coords get_Coordinate() const = 0;
 
         //Color
-        void setColor(int r, int g, int b, int a) = 0;
-        void modifyColor(int r, int g, int b, int a) = 0;
-        color_rgba getColor() const = 0;
+        void setColor(int r, int g, int b, int a);
+        void modifyColor(int r, int g, int b, int a);
+        color_rgba getColor() const;
     private:
         Coordinate _point;
         Color _color;
