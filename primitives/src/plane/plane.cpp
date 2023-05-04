@@ -14,23 +14,23 @@ Plane::Plane()
 
 }
 //Coordinate::set_Coordinate
-void Plane::set_Coordinates(coords newCoordinates) {
+void Plane::set_Coordinate(coords newCoordinates) {
     this->_point.set_Coordinate(newCoordinates);
 }
 
-void Plane::set_Coordinates(double x, double y, double z, double rx, double ry, double rz) {
+void Plane::set_Coordinate(double x, double y, double z, double rx, double ry, double rz) {
     this->_point.set_Coordinate(x, y, z, rx, ry, rz);
 }
 
-void Plane::modifyCoordinates(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) {
+void Plane::modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) {
     this->_point.modify_Coordinate(x, y, z, rx, ry, rz);
 }
 
-void Plane::modifyCoordinates(coords newCoordinates) {
+void Plane::modify_Coordinate(coords newCoordinates) {
     this->_point.modify_Coordinate(newCoordinates);
 }
 
-coords Plane::get_Coordinates() const {
+coords Plane::get_Coordinate() const {
     return this->_point.get_Coordinate();
 }
 

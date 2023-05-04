@@ -10,10 +10,14 @@ FLAGS = -std=c++17
 	   primitives/src/sphere/sphere.cpp	\
 	   primitives/src/plane/plane.cpp	\
 # Source files
-SRCS = raytracer.cpp	\
-	   main.cpp			\
-	   color.cpp		\
-	   coordinate.cpp	\
+SRCS =	raytracer.cpp	\
+		main.cpp			\
+		color.cpp		\
+		coordinate.cpp	\
+		lights/src/ambient/ambient.cpp	\
+		lights/src/directionnal/directionnal.cpp	\
+		primitives/src/sphere/sphere.cpp	\
+		primitives/src/plane/plane.cpp	\
 
 # Object files
 OBJS = $(SRCS:.cpp=.o)

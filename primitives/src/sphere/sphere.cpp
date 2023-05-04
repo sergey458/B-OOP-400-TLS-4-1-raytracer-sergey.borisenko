@@ -14,23 +14,23 @@ Sphere::Sphere()
 
 }
 //Coordinate::set_Coordinate
-void Sphere::set_Coordinates(coords newCoordinates) {
+void Sphere::set_Coordinate(coords newCoordinates) {
     this->_point.set_Coordinate(newCoordinates);
 }
 
-void Sphere::set_Coordinates(double x, double y, double z, double rx, double ry, double rz) {
+void Sphere::set_Coordinate(double x, double y, double z, double rx, double ry, double rz) {
     this->_point.set_Coordinate(x, y, z, rx, ry, rz);
 }
 
-void Sphere::modifyCoordinates(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) {
+void Sphere::modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) {
     this->_point.modify_Coordinate(x, y, z, rx, ry, rz);
 }
 
-void Sphere::modifyCoordinates(coords newCoordinates) {
+void Sphere::modify_Coordinate(coords newCoordinates) {
     this->_point.modify_Coordinate(newCoordinates);
 }
 
-coords Sphere::get_Coordinates() const {
+coords Sphere::get_Coordinate() const {
     return this->_point.get_Coordinate();
 }
 
@@ -52,8 +52,4 @@ void Sphere::modifyColor(color_rgba color) {
 
 color_rgba Sphere::getColor() const {
     return this->_color.getColor();
-}
-
-Sphere::~Sphere()
-{
 }
