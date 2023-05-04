@@ -21,5 +21,15 @@ class ILight {
         // @param point The point to check
         // @param primitives vector from primitives
         virtual bool can_reach(Coordinate point, std::vector<IPrimitive> primitives) = 0;
+        
+        //Coordinate
+        virtual void set_Coordinate(double x, double y, double z, double rx, double ry, double rz) = 0;
+        virtual void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) = 0;
+        virtual coords get_Coordinate() const = 0;
+
+        //Color
+        virtual void setColor(int r, int g, int b, int a) = 0;
+        virtual void modifyColor(int r, int g, int b, int a) = 0;
+        virtual color_rgba getColor() const = 0;
 };
 #endif /* !LIGHT_HPP_ */

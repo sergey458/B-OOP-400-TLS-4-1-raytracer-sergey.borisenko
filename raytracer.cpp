@@ -7,6 +7,89 @@
 
 #include <iostream>
 #include "raytracer.hpp"
+#include "primitives/src/plane/plane.hpp"
+#include "primitives/src/sphere/sphere.hpp"
+#include "lights/src/ambient/ambient.hpp"
+#include "lights/src/directionnal/directionnal.hpp"
+
+bool startswith(const std::string& str, const std::string& prefix) {
+    if (prefix.size() > str.size()) {
+        return false;
+    }
+    return str.compare(0, prefix.size(), prefix) == 0;
+}
+
+std::unique_ptr<IPrimitive> Raytracer::create_primitive(std::vector<int> value)
+{
+    std::unique_ptr<IPrimitive> primitive_temp;
+    primitive_temp = std::make_unique<Sphere>();
+    primitive_temp.get()->set_Coordinate(value[0], value[1], value[2], value[3], value[4], value[5]);
+    primitive_temp.get()->setColor(value[6], value[7], value[8], value[9]);
+    return primitive_temp;
+}
+
+std::unique_ptr<ILight> Raytracer::create_light(std::vector<int> value)
+{
+    std::unique_ptr<ILight> light_temp;
+    light_temp = std::make_unique<Directionnal>();
+    light_temp.get()->set_Coordinate(value[0], value[1], value[2], value[3], value[4], value[5]);
+    light_temp.get()->setColor(value[6], value[7], value[8], value[9]);
+    return light_temp;
+}
+
+int Raytracer::factory(std::string content)
+{
+    std::vector<std::string> vecteur;
+    std::stringstream ss(content);
+    std::string ligne;
+    while(std::getline(ss, ligne, '\n')) {
+        vecteur.push_back(ligne);
+    }
+    std::vector<int> temp;
+    
+    std::unique_ptr<ILight> light_temp;
+    for (std::string line : vecteur) {
+        if (startswith(line, "Primitive_sphere")) {
+            this->primitives.push_back(create_primitive(get_objet(line, "Primitive_sphere")));
+            std::cout << "Primitive_sphere" << std::endl;
+        }
+        if (startswith(line, "Primitive_plane")) {
+            this->primitives.push_back(create_primitive(get_objet(line, "Primitive_plane")));
+            std::cout << "Primitive_plane" << std::endl;
+        }
+        if (startswith(line, "Height")) {
+            this->height = get_value(line, "Height");
+            std::cout << "Height" << std::endl;
+        }
+        if (startswith(line, "Width")) {
+            this->width = get_value(line, "Width");
+            std::cout << "Width" << std::endl;
+        }
+        if (startswith(line, "Background_color")) {
+            std::cout << "Background_color" << std::endl;
+            temp = get_background_color(line);
+            this->background_color.setColor(temp[0], temp[1], temp[2], temp[3]);
+        }
+        if (startswith(line, "Camera")) {
+            temp = get_camera(line);
+            this->camera.set_Coordinate(temp[0], temp[1], temp[2], temp[3], temp[4], temp[5]);
+            std::cout << "Camera" << std::endl;
+        }
+        if (startswith(line, "Light_ambient")) {
+            this->light.push_back(create_light(get_objet(line, "Light_ambient")));
+            std::cout << "Light_ambient" << std::endl;
+        }
+        if (startswith(line, "Light_directional")) {
+            this->light.push_back(create_light(get_objet(line, "Light_directional")));
+            std::cout << "Light_directional" << std::endl;
+        }
+        if (startswith(line, "output_file")) {
+            this->output_file = line.substr(line.find("=") + 1);
+            std::cout << "output_file" << std::endl;
+        }
+    }
+    return 0;
+}
 
 Raytracer::Raytracer(char *file)
 {
@@ -25,8 +108,8 @@ Raytracer::Raytracer(char *file)
     this->background_color.setColor(temp_background_color[0], temp_background_color[1], temp_background_color[2], temp_background_color[3]);
 
     std::vector<int> temp_sphere = get_objet(content, "Primitive_sphere");
-    // this->primitives[0].set_Coordinate = temp_sphere[0], temp_sphere[1], temp_sphere[2], temp_sphere[3], temp_sphere[4], temp_sphere[5]);
-    // this->primitives[0].set_Color = temp_sphere[6], temp_sphere[7], temp_sphere[8], temp_sphere[9]);
+    
+    
 
     print_scene();
 
@@ -68,94 +151,6 @@ void Raytracer::loop()
 Raytracer::~Raytracer()
 {
 }
-
-// @brief A function that read the content of a file
-// @param filename The name of the file to read
-// @return The content of the file
-std::string Raytracer::read_file_content(const std::string &filename)
-{
-    std::ifstream ifs(filename);
-    std::string content((std::istreambuf_iterator<char>(ifs)),
-        (std::istreambuf_iterator<char>()));
-    return content;
-}
-
-// @brief A function that get the value of a key in a string
-// only if the value is a single int
-// @param content The string to search in
-// @param key The key to search
-int Raytracer::get_value(const std::string &content, const std::string &key)
-{
-    std::regex re(key + "\\s*:\\s*(\\d+)");
-    std::smatch match;
-    int value = 0;
-
-    if (std::regex_search(content, match, re)) {
-        value = std::stoi(match[1].str());
-    }
-    return value;
-}
-
-// @brief A function that get the value of the camera in a string
-// @param content The string to search in
-// @return A vector of int with the values of the camera
-std::vector<int> Raytracer::get_camera(const std::string &content)
-{
-    std::regex re("Camera\\s*:?\\s*\\(([-+]?\\d+),([-+]?\\d+),([-+]?\\d+)\\)\\s*\\(([-+]?\\d+),([-+]?\\d+),([-+]?\\d+)\\)");
-
-    std::smatch match;
-    std::vector<int> camera_values;
-
-    if (std::regex_search(content, match, re)) {
-        for (int i = 1; i <= 6; i++) {
-            camera_values.push_back(std::stoi(match[i].str()));
-        }
-    }
-
-    return camera_values;
-}
-
-// @brief A function that get the value of the background color in a string
-// @param content The string to search in
-// @return A vector of int with the values of the background color
-std::vector<int> Raytracer::get_background_color(const std::string &content)
-{
-    std::regex re("Background_color\\s*:\\s*\\((\\d+),(\\d+),(\\d+),(\\d+)\\)");
-    std::smatch match;
-    std::vector<int> color_values;
-
-    if (std::regex_search(content, match, re)) {
-        for (int i = 1; i <= 4; i++) {
-            color_values.push_back(std::stoi(match[i].str()));
-        }
-    }
-
-    return color_values;
-}
-
-// @brief A function that get the value of a light in a string
-// @param content The string to search in
-// @param pattern The pattern of the light
-std::vector<int> Raytracer::get_objet(const std::string &content, const std::string &pattern)
-{
-    std::regex re(pattern + "\\s*:?\\s*\\(([-+]?\\d+),([-+]?\\d+),([-+]?\\d+)\\)\\s*\\(([-+]?\\d+),([-+]?\\d+),([-+]?\\d+)\\)\\s*\\(([-+]?\\d+),([-+]?\\d+),([-+]?\\d+),([-+]?\\d+)\\)");
-    std::smatch match;
-    std::vector<int> values;
-
-    if (std::regex_search(content, match, re)) {
-        for (int i = 1; i <= 10; i++) {
-            values.push_back(std::stoi(match[i].str()));
-        }
-    }
-
-    return values;
-}
-
-
-
-
-
-// ==================================
 
 void Raytracer::print_scene()
 {
