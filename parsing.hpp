@@ -29,7 +29,7 @@ class Parser {
         static int get_value(const std::string &content, const std::string &key);
         static std::vector<int> get_camera(const std::string &content);
         static std::vector<int> get_background_color(const std::string &content);
-        static std::vector<int> Parser::get_objet(const std::string &content, const std::string &pattern);
+        static std::vector<int> get_objet(const std::string &content, const std::string &pattern);
 
     protected:
     private:

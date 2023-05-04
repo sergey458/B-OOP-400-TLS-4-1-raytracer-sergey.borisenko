@@ -33,7 +33,7 @@ class Raytracer {
         std::vector<int> get_camera(const std::string &content);
         std::vector<int> get_background_color(const std::string &content);
         std::vector<int> get_objet(const std::string &content, const std::string &pattern);
-        int Raytracer::factory(std::string content);
+        int factory(std::string content);
         // ===============================
         void print_camera();
         void print_scene();
