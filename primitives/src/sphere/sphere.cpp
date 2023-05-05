@@ -6,6 +6,7 @@
 */
 
 #include "sphere.hpp"
+#include <optional>
 
 Sphere::Sphere()
 {

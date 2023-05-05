@@ -20,7 +20,7 @@ class IPrimitive {
         virtual void set_Coordinate(coords) = 0;
         virtual void modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) = 0;
         virtual void modify_Coordinate(coords) = 0;
-        virtual coords get_Coordinate() const;
+        virtual coords get_Coordinate() const = 0;
 
         // Color
         virtual void setColor(int r, int g, int b, int a) = 0;

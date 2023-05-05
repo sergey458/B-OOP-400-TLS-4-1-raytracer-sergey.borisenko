@@ -11,6 +11,7 @@
 #include "../../primitive.hpp"
 #include "../../../coordinate.hpp"
 #include "../../../color.hpp"
+#include <optional>
 
 class Sphere : public IPrimitive {
     public:
