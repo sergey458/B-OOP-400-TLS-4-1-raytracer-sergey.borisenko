@@ -7,7 +7,7 @@
 
 #include "parsing.hpp"
 
-bool startswith(const std::string& str, const std::string& prefix) {
+bool Parser::startswith(const std::string& str, const std::string& prefix) {
     if (prefix.size() > str.size()) {
         return false;
     }

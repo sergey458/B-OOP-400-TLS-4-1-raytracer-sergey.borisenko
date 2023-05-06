@@ -11,6 +11,7 @@
 #include "primitives/src/sphere/sphere.hpp"
 #include "lights/src/ambient/ambient.hpp"
 #include "lights/src/directionnal/directionnal.hpp"
+#include "parsing.hpp"
 
 bool startswith(const std::string& str, const std::string& prefix) {
     if (prefix.size() > str.size()) {
@@ -43,69 +44,121 @@ std::unique_ptr<ILight> Raytracer::create_light(std::vector<int> value, std::str
     return light_temp;
 }
 
-int Raytracer::factory(std::string content)
-{
-    return 1;
-}
+// ! A SUPPRIMER !
+//int Raytracer::factory(std::string content)
+//{
+//    return 1;
+//}
 
 Raytracer::Raytracer(char *file)
 {
-    ;
+    std::ifstream fileSTRM(file);
+    std::string line = "";
+    std::string content = "";
+
+    while (std::getline(fileSTRM, line)) {
+        content += line + "\n";
+    }
+    factory(content);
 }
 
-// int Raytracer::factory(std::string content)
-// {
-//     std::vector<std::string> vecteur;
-//     std::stringstream ss(content);
-//     std::string ligne;
-//     while(std::getline(ss, ligne, '\n')) {
-//         vecteur.push_back(ligne);
-//     }
-//     std::vector<int> temp;
+int Raytracer::factory(std::string content)
+{
+    Parser parser;
+    std::vector<std::string> vecteur;
+    std::stringstream ss(content);
+    std::string ligne;
+    while(std::getline(ss, ligne, '\n')) {
+        vecteur.push_back(ligne);
+    }
+    std::vector<int> temp;
     
-//     std::unique_ptr<ILight> light_temp;
-//     for (std::string line : vecteur) {
-//         if (startswith(line, "Primitive_sphere")) {
-//             this->primitives.push_back(create_primitive(get_objet(line, "Primitive_sphere")));
-//             std::cout << "Primitive_sphere" << std::endl;
-//         }
-//         if (startswith(line, "Primitive_plane")) {
-//             this->primitives.push_back(create_primitive(get_objet(line, "Primitive_plane")));
-//             std::cout << "Primitive_plane" << std::endl;
-//         }
-//         if (startswith(line, "Height")) {
-//             this->height = get_value(line, "Height");
-//             std::cout << "Height" << std::endl;
-//         }
-//         if (startswith(line, "Width")) {
-//             this->width = get_value(line, "Width");
-//             std::cout << "Width" << std::endl;
-//         }
-//         if (startswith(line, "Background_color")) {
-//             std::cout << "Background_color" << std::endl;
-//             temp = get_background_color(line);
-//             this->background_color.setColor(temp[0], temp[1], temp[2], temp[3]);
-//         }
-//         if (startswith(line, "Camera")) {
-//             temp = get_camera(line);
-//             this->camera.set_Coordinate(temp[0], temp[1], temp[2], temp[3], temp[4], temp[5]);
-//             std::cout << "Camera" << std::endl;
-//         }
-//         if (startswith(line, "Light_ambient")) {
-//             this->light.push_back(create_light(get_objet(line, "Light_ambient")));
-//             std::cout << "Light_ambient" << std::endl;
-//         }
-//         if (startswith(line, "Light_directional")) {
-//             this->light.push_back(create_light(get_objet(line, "Light_directional")));
-//             std::cout << "Light_directional" << std::endl;
-//         }
-//         if (startswith(line, "output_file")) {
-//             this->output_file = line.substr(line.find("=") + 1);
-//             std::cout << "output_file" << std::endl;
-//         }
-//     }
-//     return 0;
-// }
+    std::unique_ptr<ILight> light_temp;
+    for (std::string line : vecteur) {
+        if (startswith(line, "Primitive_sphere")) {
+            this->primitives.push_back(create_primitive(parser.get_objet(line, "Primitive_sphere"), "Sphere"));
+            //std::cout << "Primitive_sphere" << std::endl;
+        }
+        if (startswith(line, "Primitive_plane")) {
+            this->primitives.push_back(create_primitive(parser.get_objet(line, "Primitive_plane"), "Plane"));
+            //std::cout << "Primitive_plane" << std::endl;
+        }
+        if (startswith(line, "Height")) {
+            this->height = parser.get_value(line, "Height");
+            //std::cout << "Height" << std::endl;
+        }
+        if (startswith(line, "Width")) {
+            this->width = parser.get_value(line, "Width");
+            //std::cout << "Width" << std::endl;
+        }
+        if (startswith(line, "Background_color")) {
+            temp = parser.get_background_color(line);
+            this->background_color.setColor(temp[0], temp[1], temp[2], temp[3]);
+            //std::cout << "Background_color" << std::endl;
+        }
+        if (startswith(line, "Camera")) {
+            temp = parser.get_camera(line);
+            this->camera.set_Coordinate(temp[0], temp[1], temp[2], temp[3], temp[4], temp[5]); // Problème dans cette fonction
+            //std::cout << "Camera" << std::endl;
+        }
+        if (startswith(line, "Light_ambient")) {
+            this->light.push_back(create_light(parser.get_objet(line, "Light_ambient"), "Ambient"));
+            //std::cout << "Light_ambient" << std::endl;
+        }
+        if (startswith(line, "Light_directional")) {
+            this->light.push_back(create_light(parser.get_objet(line, "Light_directional"), "Directionnal"));
+            //std::cout << "Light_directional" << std::endl;
+        }
+        if (startswith(line, "output_file")) {
+            this->output_file = line.substr(line.find("=") + 1);
+            //std::cout << "output_file" << std::endl;
+        }
+    }
+
+
+                               // DEBUG //
+    std::cout << "Primitives Coordonnées: [PAS SUR]" << std::endl;
+    for (int i = 0; i < primitives.size(); i++) {
+        std::cout << primitives[i]->get_Coordinate().x << std::endl;
+        std::cout << primitives[i]->get_Coordinate().y << std::endl;
+        std::cout << primitives[i]->get_Coordinate().z << std::endl;
+        std::cout << primitives[i]->get_Coordinate().rx << std::endl;
+        std::cout << primitives[i]->get_Coordinate().ry << std::endl;
+        std::cout << primitives[i]->get_Coordinate().rz << std::endl;
+    }
+    std::cout << std::endl;
+
+    std::cout << "Caméra Coordonnées: " << std::endl;
+    std::cout << camera.get_Coordinate().x << std::endl;
+    std::cout << camera.get_Coordinate().y << std::endl;
+    std::cout << camera.get_Coordinate().z << std::endl;
+    std::cout << camera.get_Coordinate().rx << std::endl;
+    std::cout << camera.get_Coordinate().ry << std::endl;
+    std::cout << camera.get_Coordinate().rz << std::endl;
+    std::cout << std::endl;
+
+    std::cout << "Couleur Background: [PAS BON]" << std::endl;
+    std::cout << background_color.getColor().r << std::endl;
+    std::cout << background_color.getColor().g << std::endl;
+    std::cout << background_color.getColor().b << std::endl;
+    std::cout << background_color.getColor().a << std::endl;
+    std::cout << std::endl;
+
+    std::cout << "Coordonnées Lumière: [PAS SUR]" << std::endl;
+    for (int i = 0; i < light.size(); i++) {
+        std::cout << light[i]->get_Coordinate().x << std::endl;
+        std::cout << light[i]->get_Coordinate().y << std::endl;
+        std::cout << light[i]->get_Coordinate().z << std::endl;
+        std::cout << light[i]->get_Coordinate().rx << std::endl;
+        std::cout << light[i]->get_Coordinate().ry << std::endl;
+        std::cout << light[i]->get_Coordinate().rz << std::endl;
+    }
+
+    std::cout << "Hauteur/Largeur: " << std::endl;
+    std::cout << height << std::endl;
+    std::cout << width << std::endl;
+    return 0;
+}
 
 // Raytracer::Raytracer(char *file)
 // {

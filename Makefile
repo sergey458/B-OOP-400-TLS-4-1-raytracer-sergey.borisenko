@@ -6,14 +6,15 @@ CXX = g++
 FLAGS = -std=c++17
 
 # Source files
-SRCS =	raytracer.cpp	\
-		main.cpp			\
-		color.cpp		\
-		coordinate.cpp	\
-		lights/src/ambient/ambient.cpp	\
+SRCS =	raytracer.cpp								\
+		main.cpp									\
+		color.cpp									\
+		coordinate.cpp								\
+		parsing.cpp									\
+		lights/src/ambient/ambient.cpp				\
 		lights/src/directionnal/directionnal.cpp	\
-		primitives/src/sphere/sphere.cpp	\
-		primitives/src/plane/plane.cpp	\
+		primitives/src/sphere/sphere.cpp			\
+		primitives/src/plane/plane.cpp				\
 
 # Object files
 OBJS = $(SRCS:.cpp=.o)
