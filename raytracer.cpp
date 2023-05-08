@@ -243,10 +243,10 @@ void Raytracer::loop()
 
     if (stream) {
         stream << "P3" << std::endl;
-        stream << "1920 1080" << std::endl;
+        //stream << "1920 1080" << std::endl;
         stream << "255" << std::endl;
-        for (int y = 0; y < 1080; y++) {
-            for (int x = 0; x < 1920; x++) {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
                 if (raytracer(x, y, 0, {{500, 500, 0}, {1000, 500, 100}}, {100, 100})) {
                     stream << "255 0 0" << std::endl;
                 } else {
