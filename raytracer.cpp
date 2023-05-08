@@ -137,14 +137,14 @@ int Raytracer::factory(std::string content)
     std::cout << camera.get_Coordinate().rz << std::endl;
     std::cout << std::endl;
 
-    std::cout << "Couleur Background: [PAS BON]" << std::endl;
+    std::cout << "Couleur Background: [BON]" << std::endl;
     std::cout << background_color.getColor().r << std::endl;
     std::cout << background_color.getColor().g << std::endl;
     std::cout << background_color.getColor().b << std::endl;
     std::cout << background_color.getColor().a << std::endl;
     std::cout << std::endl;
 
-    std::cout << "Coordonnées Lumière: [PAS SUR]" << std::endl;
+    std::cout << "Coordonnées Lumière: [BON]" << std::endl;
     for (int i = 0; i < light.size(); i++) {
         std::cout << light[i]->get_Coordinate().x << std::endl;
         std::cout << light[i]->get_Coordinate().y << std::endl;
@@ -152,6 +152,10 @@ int Raytracer::factory(std::string content)
         std::cout << light[i]->get_Coordinate().rx << std::endl;
         std::cout << light[i]->get_Coordinate().ry << std::endl;
         std::cout << light[i]->get_Coordinate().rz << std::endl;
+        std::cout << light[i]->getColor().r << std::endl;
+        std::cout << light[i]->getColor().g << std::endl;
+        std::cout << light[i]->getColor().b << std::endl;
+        std::cout << light[i]->getColor().a << std::endl;
     }
 
     std::cout << "Hauteur/Largeur: " << std::endl;
