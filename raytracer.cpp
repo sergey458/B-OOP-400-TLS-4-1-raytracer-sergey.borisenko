@@ -12,6 +12,7 @@
 #include "lights/src/ambient/ambient.hpp"
 #include "lights/src/directionnal/directionnal.hpp"
 #include "parsing.hpp"
+#include <cmath>
 
 bool startswith(const std::string& str, const std::string& prefix) {
     if (prefix.size() > str.size()) {
