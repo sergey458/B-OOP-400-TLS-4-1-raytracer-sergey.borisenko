@@ -60,6 +60,7 @@ Raytracer::Raytracer(char *file)
         content += line + "\n";
     }
     factory(content);
+    loop();
 }
 
 int Raytracer::factory(std::string content)
@@ -207,6 +208,27 @@ int Raytracer::parse_file(char *file)
     return 0;
 }
 
+
+
+bool raytracer(int camera_x, int camera_y, int camera_z, const std::vector<std::vector<int>>& object_positions, const std::vector<int>& object_sizes)
+{
+    std::vector<int> origin = {camera_x, camera_y, camera_z};
+    for (int i = 0; i < object_positions.size(); i++) {
+        const std::vector<int>& destination = object_positions[i];
+        int object_size = object_sizes[i];
+        std::vector<int> direction = {destination[0] - origin[0], destination[1] - origin[1], destination[2] - origin[2]};
+        std::vector<int> distance = {destination[0] - camera_x, destination[1] - camera_y, destination[2] - camera_z};
+        int distance_to_object = sqrt(pow(distance[0], 2) + pow(distance[1], 2) + pow(distance[2], 2));
+        int distance_to_destination = sqrt(pow(direction[0], 2) + pow(direction[1], 2) + pow(direction[2], 2));
+        int angle = acos((pow(distance_to_object, 2) + pow(distance_to_destination, 2) - pow(distance_to_object, 2)) / (2 * distance_to_object * distance_to_destination));
+        int distance_to_object_on_line = distance_to_object * sin(angle);
+        if (distance_to_object_on_line < object_size) {
+            return true;
+        }
+    }
+    return false;
+}
+
 //@brief A function that loop through the pixels and calculate the color of each one:
 // Should :
 //  Call first a function to find the vector of the ray
@@ -215,8 +237,21 @@ int Raytracer::parse_file(char *file)
 //      If there is no intersection, the pixel is this->background_color
 void Raytracer::loop()
 {
-    for (int index_x = 0; index_x < this->height; index_x += 1) {
-        for (int index_y = 0; index_y < this->width; index_y += 1) {
+    std::string file_name = "image.ppm";
+    std::ofstream stream(file_name);
+
+    if (stream) {
+        stream << "P3" << std::endl;
+        stream << "1920 1080" << std::endl;
+        stream << "255" << std::endl;
+        for (int y = 0; y < 1080; y++) {
+            for (int x = 0; x < 1920; x++) {
+                if (raytracer(x, y, 0, {{500, 500, 0}, {1000, 500, 100}}, {100, 100})) {
+                    stream << "255 0 0" << std::endl;
+                } else {
+                    stream << "0 0 0" << std::endl;
+                }
+            }
         }
     }
 }
