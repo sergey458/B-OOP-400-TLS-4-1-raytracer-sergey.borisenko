@@ -79,10 +79,12 @@ int Raytracer::factory(std::string content)
     for (std::string line : vecteur) {
         if (startswith(line, "Primitive_sphere")) {
             this->primitives.push_back(create_primitive(parser.get_objet(line, "Primitive_sphere"), "Sphere"));
+            std::cout << "&" << std::endl;
             //std::cout << "Primitive_sphere" << std::endl;
         }
         if (startswith(line, "Primitive_plane")) {
             this->primitives.push_back(create_primitive(parser.get_objet(line, "Primitive_plane"), "Plane"));
+            std::cout << "&" << std::endl;
             //std::cout << "Primitive_plane" << std::endl;
         }
         if (startswith(line, "Height")) {
@@ -241,13 +243,35 @@ void Raytracer::loop()
     std::string file_name = "image.ppm";
     std::ofstream stream(file_name);
 
+    std::vector<std::vector<int>> object_positions;
+    std::vector<int> object_positions2;
+    for (int i = 0; i < primitives.size(); i++) {
+        object_positions2.push_back(primitives[i]->get_Coordinate().x);
+        object_positions2.push_back(primitives[i]->get_Coordinate().y);
+        object_positions2.push_back(primitives[i]->get_Coordinate().z);
+        object_positions.push_back(object_positions2);
+        object_positions2.clear();
+        std::cout << "#" << std::endl;
+    }
+
     if (stream) {
         stream << "P3" << std::endl;
-        //stream << "1920 1080" << std::endl;
+        stream << "1920 1080" << std::endl;
+        //stream << std::to_string(width) << " " << std::to_string(height) << std::endl;
         stream << "255" << std::endl;
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                if (raytracer(x, y, 0, {{500, 500, 0}, {1000, 500, 100}}, {100, 100})) {
+
+        std::cout << "{{500, 500, 0}, {1000, 500, 100}}" << std::endl;
+        std::cout << object_positions[0][0] << std::endl;
+        std::cout << object_positions[0][1] << std::endl;
+        std::cout << object_positions[0][2] << std::endl;
+
+        //std::cout << object_positions[1][0] << std::endl;
+        //std::cout << object_positions[1][1] << std::endl;
+        //std::cout << object_positions[1][2] << std::endl;
+
+        for (int y = 0; y < 1080; y++) {
+            for (int x = 0; x < 1920; x++) {
+                if (raytracer(x, y, 0, object_positions, {100, 100})) {
                     stream << "255 0 0" << std::endl;
                 } else {
                     stream << "0 0 0" << std::endl;
