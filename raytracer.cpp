@@ -230,7 +230,7 @@ Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const
     int current = 0;
     for (int i = 0; i < primitives.size(); i++) {
         current = primitives[i]->does_ray_intersect(pixel_aimed_at);
-        if (current < closest_primitive) {
+        if (current > closest_primitive) {
             closest_primitive = current;
             color.setColor(primitives[i]->getColor());
         }
@@ -251,7 +251,7 @@ void Raytracer::loop()
 
     if (stream) {
         stream << "P3" << std::endl;
-        //stream << "1920 1080" << std::endl;
+        stream << this->width << " " << this->height << std::endl;
         stream << "255" << std::endl;
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {

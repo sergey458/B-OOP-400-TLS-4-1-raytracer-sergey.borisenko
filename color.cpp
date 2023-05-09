@@ -84,6 +84,6 @@ color_rgba Color::getColor() const
 std::string Color::color_to_string()
 {
     //Format color like this : r_value space g_value space b_value doublespace a_value
-    std::string color = std::to_string(_color.r) + " " + std::to_string(_color.g) + " " + std::to_string(_color.b) + "  " + std::to_string(_color.a);
+    std::string color = std::to_string(_color.r) + " " + std::to_string(_color.g) + " " + std::to_string(_color.b);
     return color;
 }

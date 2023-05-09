@@ -7,6 +7,7 @@
 
 #include "sphere.hpp"
 #include <optional>
+#include <iostream>
 
 Sphere::Sphere()
 {
@@ -20,6 +21,7 @@ int Sphere::does_ray_intersect(coords ray_origin) const
 {
     coords coord = this->_point.get_Coordinate();
 
+    std::cout << ray_origin.x << " " << ray_origin.y << " " << ray_origin.z << std::endl;
     std::vector<int> direction = {coord.x - ray_origin.x, coord.y - ray_origin.y, coord.z - ray_origin.z};
     std::vector<int> distance = {coord.x - ray_origin.x, coord.y - ray_origin.y, coord.z - ray_origin.z};
     int distance_to_object = sqrt(pow(distance[0], 2) + pow(distance[1], 2) + pow(distance[2], 2));
@@ -39,6 +41,12 @@ void Sphere::set_Coordinate(coords newCoordinates) {
 
 void Sphere::set_Coordinate(double x, double y, double z, double rx, double ry, double rz) {
     this->_point.set_Coordinate(x, y, z, rx, ry, rz);
+    std::cout << "set coordinate of a sphere" << std::endl; 
+    //
+    //
+    //  Supprimez debug
+    //
+    //
 }
 
 void Sphere::modify_Coordinate(std::optional<double> x, std::optional<double> y, std::optional<double> z, std::optional<double> rx, std::optional<double> ry, std::optional<double> rz) {
