@@ -73,10 +73,11 @@ int Raytracer::factory(std::string content)
     while(std::getline(ss, ligne, '\n')) {
         vecteur.push_back(ligne);
     }
+
     std::vector<int> temp;
-    
     std::unique_ptr<ILight> light_temp;
     for (std::string line : vecteur) {
+        std::cout << "&" << line << std::endl;
         if (startswith(line, "Primitive_sphere")) {
             this->primitives.push_back(create_primitive(parser.get_objet(line, "Primitive_sphere"), "Sphere"));
             std::cout << "&" << std::endl;

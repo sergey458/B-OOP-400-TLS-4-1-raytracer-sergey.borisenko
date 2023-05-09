@@ -15,6 +15,6 @@ Background_color : (255,55,25,7)
 Output_file : "image.ppm"
 Light_ambient : (0,0,0) (0,0,0) (0,255,0,0)
 Light point : (0,0,0) (0,0,0) (0,255,0,0)
-Primitive_sphere : (3,2,1) (14,-85,4) (-78,255,4,74)
+Primitive_sphere : (400,400,0) (14,-85,4) (-78,255,4,74)
 Primitive plane : (0,0,0) (0,0,0) (0,255,0,0)
 Primitive cone : (0,0,0) (0,0,0) (0,255,0,0)
