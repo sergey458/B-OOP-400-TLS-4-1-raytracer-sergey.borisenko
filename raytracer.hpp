@@ -29,6 +29,7 @@ class Raytracer {
         int parse_file(char *file);
         void loop();
         int factory(std::string content);
+        Color pixel_hunter(int, int, int);
         // ===============================
         void print_camera();
         void print_scene();

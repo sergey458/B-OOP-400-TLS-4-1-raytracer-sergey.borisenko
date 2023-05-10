@@ -11,10 +11,15 @@
 #include "../color.hpp"
 #include "../coordinate.hpp"
 #include <vector>
+#include <cmath>
 
 class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
+        //@brief Check if the ray intersects with the primitive
+        //@param ray_origin The aimed_at pixel
+        //@return the distance to object or -1 if no intersection
+        virtual int does_ray_intersect(coords ray_origin) const = 0;
         // Coordinate 
         virtual void set_Coordinate(double x, double y, double z, double rx, double ry, double rz) = 0;
         virtual void set_Coordinate(coords) = 0;

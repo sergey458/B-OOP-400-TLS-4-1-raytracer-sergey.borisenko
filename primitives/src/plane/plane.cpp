@@ -12,7 +12,18 @@ Plane::Plane()
     this->_point = Coordinate();
     this->_color = Color();
 
+    //_size base value is 100 for now
+    this->_size = 100;
 }
+
+
+int Plane::does_ray_intersect(coords ray_origin) const
+{
+    return -1;
+}
+
+
+
 //Coordinate::set_Coordinate
 void Plane::set_Coordinate(coords newCoordinates) {
     this->_point.set_Coordinate(newCoordinates);

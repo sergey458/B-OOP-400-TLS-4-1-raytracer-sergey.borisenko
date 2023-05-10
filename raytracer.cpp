@@ -13,6 +13,7 @@
 #include "lights/src/directionnal/directionnal.hpp"
 #include "parsing.hpp"
 #include <cmath>
+#include "color.hpp"
 
 bool startswith(const std::string& str, const std::string& prefix) {
     if (prefix.size() > str.size()) {
@@ -211,23 +212,45 @@ int Raytracer::parse_file(char *file)
 
 
 
-bool raytracer(int camera_x, int camera_y, int camera_z, const std::vector<std::vector<int>>& object_positions, const std::vector<int>& object_sizes)
+Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const std::vector<std::vector<int>>& object_positions, const std::vector<int>& object_sizes)
 {
-    std::vector<int> origin = {camera_x, camera_y, camera_z};
-    for (int i = 0; i < object_positions.size(); i++) {
-        const std::vector<int>& destination = object_positions[i];
-        int object_size = object_sizes[i];
-        std::vector<int> direction = {destination[0] - origin[0], destination[1] - origin[1], destination[2] - origin[2]};
-        std::vector<int> distance = {destination[0] - camera_x, destination[1] - camera_y, destination[2] - camera_z};
-        int distance_to_object = sqrt(pow(distance[0], 2) + pow(distance[1], 2) + pow(distance[2], 2));
-        int distance_to_destination = sqrt(pow(direction[0], 2) + pow(direction[1], 2) + pow(direction[2], 2));
-        int angle = acos((pow(distance_to_object, 2) + pow(distance_to_destination, 2) - pow(distance_to_object, 2)) / (2 * distance_to_object * distance_to_destination));
-        int distance_to_object_on_line = distance_to_object * sin(angle);
-        if (distance_to_object_on_line < object_size) {
-            return true;
+    // std::vector<int> origin = {camera_x, camera_y, camera_z};
+    // for (int i = 0; i < object_positions.size(); i++) {
+    //     const std::vector<int>& destination = object_positions[i];
+    //     int object_size = object_sizes[i];
+    //     std::vector<int> direction = {destination[0] - origin[0], destination[1] - origin[1], destination[2] - origin[2]};
+    //     std::vector<int> distance = {destination[0] - camera_x, destination[1] - camera_y, destination[2] - camera_z};
+    //     int distance_to_object = sqrt(pow(distance[0], 2) + pow(distance[1], 2) + pow(distance[2], 2));
+    //     int distance_to_destination = sqrt(pow(direction[0], 2) + pow(direction[1], 2) + pow(direction[2], 2));
+    //     int angle = acos((pow(distance_to_object, 2) + pow(distance_to_destination, 2) - pow(distance_to_object, 2)) / (2 * distance_to_object * distance_to_destination));
+    //     int distance_to_object_on_line = distance_to_object * sin(angle);
+    //     if (distance_to_object_on_line < object_size) {
+    //         return true;
+    //     }
+    // }
+    // return false;
+    coords pixel_aimed_at;
+    Color color;
+    color.setColor(this->background_color.getColor());
+    int closest_primitive = -1;
+
+    pixel_aimed_at.x = camera_x;
+    pixel_aimed_at.y = camera_y;
+    pixel_aimed_at.z = camera_z;
+    pixel_aimed_at.rx = 0;
+    pixel_aimed_at.ry = 0;
+    pixel_aimed_at.rz = 0;
+
+    //iterate throught primitives
+    int current = 0;
+    for (int i = 0; i < primitives.size(); i++) {
+        current = primitives[i]->does_ray_intersect(pixel_aimed_at);
+        if (current < closest_primitive) {
+            closest_primitive = current;
+            color.setColor(primitives[i]->getColor());
         }
     }
-    return false;
+    return color;
 }
 
 //@brief A function that loop through the pixels and calculate the color of each one:
@@ -247,11 +270,12 @@ void Raytracer::loop()
         stream << "255" << std::endl;
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                if (raytracer(x, y, 0, {{500, 500, 0}, {1000, 500, 100}}, {100, 100})) {
-                    stream << "255 0 0" << std::endl;
-                } else {
-                    stream << "0 0 0" << std::endl;
-                }
+                stream << this->pixel_hunter(x, y, 0).color_to_string() << std::endl;
+                // if (raytracer(x, y, 0, {{500, 500, 0}, {1000, 500, 100}}, {100, 100})) {
+                //     stream << "255 0 0" << std::endl;
+                // } else {
+                //     stream << "0 0 0" << std::endl;
+                // }
             }
         }
     }

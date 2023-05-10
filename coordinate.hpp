@@ -14,9 +14,9 @@
 //@param x,y,z: the coordinate on the xyz axis
 //@param o: the orientation of the object
 struct coords {
-    double x;
-    double y;
-    double z;
+    int x;
+    int y;
+    int z;
     double rx;
     double ry;
     double rz;
