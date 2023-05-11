@@ -236,6 +236,9 @@ Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const
             color.setColor(primitives[i]->getColor());
         }
     }
+    for (int i = 0; i < light.size(); i++) {
+        light[i]->can_reach(light[i]->get_Coordinate(), primitives);
+    }
     return color;
 }
 

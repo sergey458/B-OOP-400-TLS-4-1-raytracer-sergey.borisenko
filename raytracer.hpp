@@ -20,6 +20,8 @@
 #include "coordinate.hpp"
 #include "primitives/src/sphere/sphere.hpp"
 
+#include "lights/src/ambient/ambient.hpp"
+
 class Raytracer {
     public:
         Raytracer(char *file);

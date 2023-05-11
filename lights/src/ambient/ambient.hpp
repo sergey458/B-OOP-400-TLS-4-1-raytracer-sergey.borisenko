@@ -14,6 +14,9 @@
 #include "../../../coordinate.hpp"
 #include "../../../color.hpp"
 
+#include "../../../primitives/primitive.hpp"
+#include <vector>
+
 class Ambient : public ILight {
     public:
         Ambient();
@@ -21,7 +24,7 @@ class Ambient : public ILight {
         // @brief A function that verify if the light can reach the point
         // @param point The point to check
         // @param primitives vector from primitives
-        bool can_reach(Coordinate point, std::vector<IPrimitive> primitives);
+        bool can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> primitives);
  
         //Coordinate
         void set_Coordinate(double x, double y, double z, double rx, double ry, double rz);
