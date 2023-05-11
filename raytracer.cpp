@@ -7,6 +7,7 @@
 
 #include <iostream>
 #include "color.hpp"
+#include "primitives/primitive.hpp"
 #include "raytracer.hpp"
 #include "primitives/src/plane/plane.hpp"
 #include "primitives/src/sphere/sphere.hpp"
@@ -14,6 +15,7 @@
 #include "lights/src/directionnal/directionnal.hpp"
 #include "parsing.hpp"
 #include <cmath>
+#include <memory>
 #include "color.hpp"
 
 bool startswith(const std::string& str, const std::string& prefix) {
@@ -46,12 +48,6 @@ std::unique_ptr<ILight> Raytracer::create_light(std::vector<int> value, std::str
     light_temp.get()->setColor(value[6], value[7], value[8], value[9]);
     return light_temp;
 }
-
-// ! A SUPPRIMER !
-//int Raytracer::factory(std::string content)
-//{
-//    return 1;
-//}
 
 Raytracer::Raytracer(char *file)
 {
@@ -230,11 +226,14 @@ Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const
     //iterate throught primitives
     int current = 0;
     for (int i = 0; i < primitives.size(); i++) {
-        current = primitives[i]->does_ray_intersect(pixel_aimed_at);
+        current = this->primitives[i]->does_ray_intersect(pixel_aimed_at);
         if (current > closest_primitive) {
             closest_primitive = current;
             color.setColor(primitives[i]->getColor());
         }
+    }
+    for (int i = 0; i < light.size(); i++) {
+        this->light[i]->can_reach(this->light[i]->get_Coordinate(), this->primitives);
     }
     return color;
 }
