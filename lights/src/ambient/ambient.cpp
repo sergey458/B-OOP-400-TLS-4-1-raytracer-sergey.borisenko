@@ -6,7 +6,7 @@
 */
 
 #include "ambient.hpp"
-#include "../src/sphere/sphere.hpp"
+// #include "../src/sphere/sphere.hpp"
 
 Ambient::Ambient()
 {
@@ -44,11 +44,11 @@ color_rgba Ambient::getColor() const
     return _color.getColor();
 }
 
-bool Ambient::can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> primitives)
+bool Ambient::can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> &primitives)
 {
-    for (int i = 0; i < primitives.size(); i++) {
-        if (primitives[i].does_ray_intersect(point) == 1)
-            primitives[i].setColor(57, 255, 249, 255);
-    }
+    // for (int i = 0; i < primitives.size(); i++) {
+    //     if (primitives[i].does_ray_intersect(point) == 1)
+    //         primitives[i].setColor(57, 255, 249, 255);
+    // }
     return true;
 }

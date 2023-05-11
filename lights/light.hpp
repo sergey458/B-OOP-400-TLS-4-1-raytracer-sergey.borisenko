@@ -8,6 +8,7 @@
 #ifndef LIGHT_HPP_
 #define LIGHT_HPP_
 
+#include <memory>
 #include "../primitives/primitive.hpp"
 #include "../color.hpp"
 #include "../coordinate.hpp"
@@ -20,7 +21,8 @@ class ILight {
         // @brief A function that verify if the light can reach the point
         // @param point The point to check
         // @param primitives vector from primitives
-        virtual bool can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> primitives) = 0;
+        ////////bool can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> primitives) override;
+        virtual bool can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> &primitives) = 0;
         
         //Coordinate
         virtual void set_Coordinate(double x, double y, double z, double rx, double ry, double rz) = 0;

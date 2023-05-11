@@ -4,7 +4,11 @@
 ** File description:
 ** directionnal
 */
-
+#include <iostream>
+#include <vector>
+#include <regex>
+#include <string>
+#include <fstream>
 #include "directionnal.hpp"
 
 Directionnal::Directionnal()
@@ -43,7 +47,7 @@ color_rgba Directionnal::getColor() const
     return _color.getColor();
 }
 
-bool Directionnal::can_reach(Coordinate point, std::vector<IPrimitive> primitives)
+bool Directionnal::can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> &primitives)
 {
     return true;
 }
