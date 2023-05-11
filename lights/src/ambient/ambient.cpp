@@ -46,9 +46,23 @@ color_rgba Ambient::getColor() const
 
 bool Ambient::can_reach(coords point, std::vector<std::unique_ptr<IPrimitive>> &primitives)
 {
-    // for (int i = 0; i < primitives.size(); i++) {
-    //     if (primitives[i].does_ray_intersect(point) == 1)
-    //         primitives[i].setColor(57, 255, 249, 255);
-    // }
+    int r = 0;
+    int g = 0;
+    int b = 0;
+
+    for (int i = 0; i < primitives.size(); i++) {
+        if (primitives[i]->does_ray_intersect(point) == -1) {
+            r = primitives[i]->getColor().r;
+            g = primitives[i]->getColor().g;
+            b = primitives[i]->getColor().b;
+            if (r > 50)
+                r -= 10;
+            if (g > 50)
+                g -= 10;
+            if (b > 50)
+                b -= 10;
+            primitives[i]->setColor(r, g, b, 255);
+        }
+    }
     return true;
 }
