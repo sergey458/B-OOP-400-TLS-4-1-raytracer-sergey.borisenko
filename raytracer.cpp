@@ -6,6 +6,7 @@
 */
 
 #include <iostream>
+#include "color.hpp"
 #include "raytracer.hpp"
 #include "primitives/src/plane/plane.hpp"
 #include "primitives/src/sphere/sphere.hpp"
@@ -212,23 +213,8 @@ int Raytracer::parse_file(char *file)
 
 
 
-Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const std::vector<std::vector<int>>& object_positions, const std::vector<int>& object_sizes)
+Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const std::vector<std::vector<int>>& object_positions)
 {
-    // std::vector<int> origin = {camera_x, camera_y, camera_z};
-    // for (int i = 0; i < object_positions.size(); i++) {
-    //     const std::vector<int>& destination = object_positions[i];
-    //     int object_size = object_sizes[i];
-    //     std::vector<int> direction = {destination[0] - origin[0], destination[1] - origin[1], destination[2] - origin[2]};
-    //     std::vector<int> distance = {destination[0] - camera_x, destination[1] - camera_y, destination[2] - camera_z};
-    //     int distance_to_object = sqrt(pow(distance[0], 2) + pow(distance[1], 2) + pow(distance[2], 2));
-    //     int distance_to_destination = sqrt(pow(direction[0], 2) + pow(direction[1], 2) + pow(direction[2], 2));
-    //     int angle = acos((pow(distance_to_object, 2) + pow(distance_to_destination, 2) - pow(distance_to_object, 2)) / (2 * distance_to_object * distance_to_destination));
-    //     int distance_to_object_on_line = distance_to_object * sin(angle);
-    //     if (distance_to_object_on_line < object_size) {
-    //         return true;
-    //     }
-    // }
-    // return false;
     coords pixel_aimed_at;
     Color color;
     color.setColor(this->background_color.getColor());
@@ -245,7 +231,7 @@ Color Raytracer::pixel_hunter(int camera_x, int camera_y, int camera_z)//, const
     int current = 0;
     for (int i = 0; i < primitives.size(); i++) {
         current = primitives[i]->does_ray_intersect(pixel_aimed_at);
-        if (current < closest_primitive) {
+        if (current > closest_primitive) {
             closest_primitive = current;
             color.setColor(primitives[i]->getColor());
         }
@@ -266,16 +252,11 @@ void Raytracer::loop()
 
     if (stream) {
         stream << "P3" << std::endl;
-        //stream << "1920 1080" << std::endl;
+        stream << this->width << " " << this->height << std::endl;
         stream << "255" << std::endl;
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 stream << this->pixel_hunter(x, y, 0).color_to_string() << std::endl;
-                // if (raytracer(x, y, 0, {{500, 500, 0}, {1000, 500, 100}}, {100, 100})) {
-                //     stream << "255 0 0" << std::endl;
-                // } else {
-                //     stream << "0 0 0" << std::endl;
-                // }
             }
         }
     }

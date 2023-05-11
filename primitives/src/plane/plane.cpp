@@ -16,13 +16,10 @@ Plane::Plane()
     this->_size = 100;
 }
 
-
 int Plane::does_ray_intersect(coords ray_origin) const
 {
     return -1;
 }
-
-
 
 //Coordinate::set_Coordinate
 void Plane::set_Coordinate(coords newCoordinates) {
