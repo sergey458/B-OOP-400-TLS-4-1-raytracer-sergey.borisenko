@@ -16,7 +16,6 @@
 class IPrimitive {
     public:
         virtual ~IPrimitive() = default;
-
         //@brief Check if the ray intersects with the primitive
         //@param ray_origin The aimed_at pixel
         //@return the distance to object or -1 if no intersection

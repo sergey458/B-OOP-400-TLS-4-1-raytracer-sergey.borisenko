@@ -14,6 +14,7 @@
 #include "lights/src/directionnal/directionnal.hpp"
 #include "parsing.hpp"
 #include <cmath>
+#include "color.hpp"
 
 bool startswith(const std::string& str, const std::string& prefix) {
     if (prefix.size() > str.size()) {

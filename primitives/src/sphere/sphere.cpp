@@ -21,7 +21,6 @@ int Sphere::does_ray_intersect(coords ray_origin) const
 {
     coords coord = this->_point.get_Coordinate();
 
-    std::cout << ray_origin.x << " " << ray_origin.y << " " << ray_origin.z << std::endl;
     std::vector<int> direction = {coord.x - ray_origin.x, coord.y - ray_origin.y, coord.z - ray_origin.z};
     std::vector<int> distance = {coord.x - ray_origin.x, coord.y - ray_origin.y, coord.z - ray_origin.z};
     int distance_to_object = sqrt(pow(distance[0], 2) + pow(distance[1], 2) + pow(distance[2], 2));
